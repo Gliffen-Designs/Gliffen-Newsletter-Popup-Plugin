@@ -1,0 +1,117 @@
+/**
+ * Gliffen Newsletter Popup
+ *
+ * Override any of these variables in your theme to restyle the popup, e.g.
+ *   .gnp-popup { --gnp-max-width: 720px; --gnp-bg: #f5f1ea; }
+ */
+.gnp-popup {
+	--gnp-max-width: 560px;
+	--gnp-bg: #ffffff;
+	--gnp-color: inherit;
+	--gnp-radius: 8px;
+	--gnp-padding: 40px 32px 32px;
+	--gnp-overlay: rgba(0, 0, 0, 0.6);
+	--gnp-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+	--gnp-close-color: #333333;
+	--gnp-z-index: 999999;
+	--gnp-duration: 250ms;
+
+	position: fixed;
+	inset: 0;
+	z-index: var(--gnp-z-index);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 20px;
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity var(--gnp-duration) ease, visibility 0s linear var(--gnp-duration);
+}
+
+.gnp-popup[hidden] {
+	display: none;
+}
+
+.gnp-popup.is-open {
+	opacity: 1;
+	visibility: visible;
+	transition: opacity var(--gnp-duration) ease, visibility 0s linear 0s;
+}
+
+.gnp-popup__overlay {
+	position: absolute;
+	inset: 0;
+	background: var(--gnp-overlay);
+	cursor: pointer;
+}
+
+.gnp-popup__dialog {
+	position: relative;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: var(--gnp-max-width);
+	max-height: calc(100vh - 40px);
+	max-height: calc(100dvh - 40px);
+	overflow-y: auto;
+	padding: var(--gnp-padding);
+	background: var(--gnp-bg);
+	color: var(--gnp-color);
+	border-radius: var(--gnp-radius);
+	box-shadow: var(--gnp-shadow);
+	transform: translateY(16px) scale(0.98);
+	transition: transform var(--gnp-duration) ease;
+	outline: none;
+}
+
+.gnp-popup.is-open .gnp-popup__dialog {
+	transform: none;
+}
+
+.gnp-popup__close {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	margin: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: var(--gnp-close-color);
+	font-size: 28px;
+	line-height: 40px;
+	text-align: center;
+	cursor: pointer;
+	box-shadow: none;
+}
+
+.gnp-popup__close:hover,
+.gnp-popup__close:focus-visible {
+	background: rgba(0, 0, 0, 0.08);
+	color: var(--gnp-close-color);
+}
+
+.gnp-popup__content > .gnp-widget + .gnp-widget {
+	margin-top: 20px;
+}
+
+.gnp-popup__content > .gnp-widget > :last-child {
+	margin-bottom: 0;
+}
+
+.gnp-widget-title {
+	margin-top: 0;
+}
+
+html.gnp-popup-open,
+html.gnp-popup-open body {
+	overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.gnp-popup,
+	.gnp-popup__dialog {
+		transition: none;
+	}
+}
