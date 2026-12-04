@@ -11,9 +11,37 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class GNP_Frontend {
 
+	/**
+	 * Widget area HTML, rendered early (see prerender()).
+	 *
+	 * @var string|null
+	 */
+	private static $content = null;
+
 	public static function init() {
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'enqueue' ) );
-		add_action( 'wp_footer', array( __CLASS__, 'render' ), 50 );
+		// Late priority so other plugins have registered their assets first.
+		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'prerender' ), 100 );
+		add_action( 'wp_footer', array( __CLASS__, 'render' ), 5 );
+	}
+
+	/**
+	 * Render the widget area during wp_enqueue_scripts (inside wp_head) and keep
+	 * the HTML for the footer.
+	 *
+	 * Forms and widgets such as Gravity Forms enqueue their CSS/JS at the moment
+	 * they are rendered. Rendering in the footer is too late: WordPress has
+	 * already printed the head styles, so the form shows up unstyled. Rendering
+	 * here lets those assets load in the head like any form in page content.
+	 */
+	public static function prerender() {
+		if ( null !== self::$content || ! self::should_load() ) {
+			return;
+		}
+
+		ob_start();
+		dynamic_sidebar( GNP_Widget_Area::SIDEBAR_ID );
+		self::$content = (string) ob_get_clean();
 	}
 
 	/**
@@ -69,6 +97,11 @@ class GNP_Frontend {
 		if ( ! self::should_load() ) {
 			return;
 		}
+
+		// Fallback if the theme never fired wp_enqueue_scripts.
+		if ( null === self::$content ) {
+			self::prerender();
+		}
 		?>
 		<div id="gnp-popup" class="gnp-popup" aria-hidden="true" hidden>
 			<div class="gnp-popup__overlay" data-gnp-close></div>
@@ -77,7 +110,7 @@ class GNP_Frontend {
 					<span aria-hidden="true">&times;</span>
 				</button>
 				<div class="gnp-popup__content">
-					<?php dynamic_sidebar( GNP_Widget_Area::SIDEBAR_ID ); ?>
+					<?php echo self::$content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- widget output, escaped by each widget. ?>
 				</div>
 			</div>
 		</div>

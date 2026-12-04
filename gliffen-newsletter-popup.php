@@ -3,7 +3,7 @@
  * Plugin Name: Gliffen Newsletter Popup
  * Plugin URI: https://github.com/Gliffen-Designs/Gliffen-Newsletter-Popup-Plugin
  * Description: A lightweight popup modal that displays a dedicated widget area. Drop any signup form (or other content) into the "Newsletter Popup" widget area.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Update URI: https://github.com/Gliffen-Designs/Gliffen-Newsletter-Popup-Plugin
  * Author: Gliffen
  * Author URI: https://gliffen.com
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 define( 'GNP_PLUGIN_FILE', __FILE__ );
 define( 'GNP_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'GNP_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
-define( 'GNP_VERSION', '1.0.0' );
+define( 'GNP_VERSION', '1.0.1' );
 
 require_once GNP_PLUGIN_DIR . 'inc/class-settings.php';
 require_once GNP_PLUGIN_DIR . 'inc/class-widget-area.php';
